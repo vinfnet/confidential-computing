@@ -1,0 +1,20 @@
+1. Share the right files. Keep control of the rest.
+Tailspin designs toys. Contoso makes them. To work together, they need to share some files, but not every design or every detail. This solution puts an independent regulator between them: controlling what can move, without giving the regulator's operators a window into the file contents.
+
+2. Your files stay under your own key.
+Tailspin uploads a design into its encrypted store. Tailspin keeps its own key; Contoso has a different one. Neither company receives the other's key. The regulator can see which file is requesting transfer, and where it is going, but its operator portal cannot open or preview the contents.
+
+3. Set the rules for each relationship.
+Different partners can have different levels of trust. The regulator sets the allowed file types for each direction. For example, Tailspin can send a production brief to Contoso, while a return file can be blocked by a different rule. If a request is not allowed, it stops here. No transfer worker is created.
+
+4. One transfer. One temporary C-ACI worker.
+An approved request spins up a brand-new confidential Azure Container Instance, or C-ACI. The regulator owns and manages it, and it exists for just this transfer. Attestation verifies approved code before any keys are released. Files are encrypted at rest and in transit. In use, Azure Confidential Computing hardware-encrypts the worker's memory. Its code can process plaintext, but operators cannot open the container or view the contents.
+
+5. Open it inside. Send it out encrypted.
+Inside this temporary container, the source key decrypts the file into protected memory. The worker examines its real contents and applies the rules. A disguised or blocked file is rejected. An approved file is re-encrypted with Contoso's key, then transferred over an encrypted connection. Plaintext is never written to storage; it exists only inside the protected worker. One file, one temporary worker.
+
+6. The courier leaves. The receipt stays.
+After its signed receipt is verified, the whole transfer worker is removed. The audit remains: who sent which file, where it went, which rule applied, and whether it succeeded. Checksums link the source and delivered copies. These records contain evidence, not the file contents. A rejected transfer leaves a record too.
+
+7. Control the exchange. Not each other's systems.
+The value is simple: share only approved information, work with partners you trust differently, and retain evidence of the outcome. The regulator controls the route without a plaintext-viewing interface. This is a working concept, not a physical one-way diode. Production needs independent administration and protected log retention; administrators who can change permissions remain part of the trust boundary.

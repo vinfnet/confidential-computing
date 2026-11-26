@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attested data transfer gateway</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><span class="badge">CONFIDENTIAL COMPUTING LAB</span><h1 id="title">Attested data transfer gateway</h1>
+<p>Tailspin Toys design IP &harr; Contoso manufacturing. Independently controlled by the regulator.</p></header>
+<main>
+<section id="login"><h2>Organization sign-in</h2><form id="login-form">
+<label>Username<input name="username" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button></form></section>
+<p id="message" role="status"></p>
+<div id="workspace" hidden>
+<section><h2>Enforced security boundary</h2><p id="security"></p><pre id="accounts"></pre><button id="refresh">Refresh</button><button id="logout">Sign out</button></section>
+<section id="org-panel" hidden><h2>Encrypted file store</h2>
+<p>Uploads are encrypted inside this organization's attested container. Decryption never uses another organization's key.</p>
+<form id="upload-form"><label>Upload a file<input type="file" name="file" required></label><button>Encrypt and upload</button></form>
+<div id="files"></div><h3>Authorized plaintext preview</h3><pre id="preview"></pre></section>
+<section id="regulator-panel" hidden><h2>Regulator transfer rules</h2>
+<p>Default deny. Supported extensions: PDF, JPEG, PNG, JSON. The worker independently checks decrypted contents before writing to the destination.</p>
+<label>Rules JSON<textarea id="rules" rows="9"></textarea></label><button id="save-rules">Save next rule revision</button>
+<h2>Approve a transfer</h2><form id="transfer-form">
+<label>Source<select name="source"><option value="tailspin">Tailspin Toys</option><option value="contoso">Contoso</option></select></label>
+<label>Destination<select name="target"><option value="contoso">Contoso</option><option value="tailspin">Tailspin Toys</option></select></label>
+<label>Source blob name<input name="sourceBlob" required></label><label>Original filename<input name="name" required></label>
+<button>Approve and launch sealed worker</button></form>
+<h3>Source file inventory</h3><button id="inventory">List both organizations</button><pre id="inventory-data"></pre>
+<h3>Pending workers</h3><pre id="pending"></pre><h3>Signed attestation-backed audit log</h3><button id="audit">Load audit</button><pre id="audit-data"></pre>
+</section></div>
+</main><footer>Concept lab: bidirectional policy gateway, not a physical one-way diode. Synthetic toy files only.</footer>
+<script type="module" src="/app.js"></script></body></html>

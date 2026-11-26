@@ -54,6 +54,7 @@ steps. Not every sample requires every tool listed below.
 | Keep partner datasets separate while computing shared results | [Federated multi-party analytics](multi-party-samples/advanced-app-federated/README.md) | Each partner processes its own data in its own TEE and returns aggregates. |
 | Explore confidential video processing | [Automotive machine vision](automotive-machine-vision/README.md) | Confidential ACI video redaction with HTTPS, CCE policy, and an attestation gate. |
 | Protect manufacturing instructions on a partner's infrastructure | [Tailspin Toys / Contoso IP protection](ip-protection-sample/README.md) | Confidential ACI, real encrypted robot commands, attestation-bound key release and Tailspin controls, with demo-owned PKI/password login rather than an Entra app registration. See the sample's actual deployment/validation status. |
+| Control file sharing through an independent regulator | [Regulator-controlled data transfer](concept-data-diode/README.md) | Regulator-owned confidential Azure Container Instances (C-ACI), directional file rules, attested key release, content checks and signed receipts. Includes a 2:40 narrated video. A bidirectional policy gateway, not a physical one-way diode. |
 
 For the full catalog, see [Sample Categories](#sample-categories). To understand
 validation and CI, see [Validation Automation](docs/VALIDATION-AUTOMATION.md).
@@ -82,6 +83,7 @@ must not be used to send sensitive data.
 
 | Addition | Description |
 |---|---|
+| **[Regulator-controlled data transfer concept](concept-data-diode/README.md)** | Tailspin Toys and Contoso exchange approved encrypted files through regulator-owned, ephemeral C-ACI workers. Includes a narrated video, data-flow diagram, deployment scripts, positive/negative tests and the recorded hosted validation results. |
 | **[Confidential H100 AKS worker](aks-samples/aks-gpu-worker/README.md)** | Deploy a single confidential H100 worker using the Azure onboarding guide's GPU Operator path and latest offered AKS image. Includes strict GPU attestation, a GPU-verified TensorFlow workload, redacted example output, and automatic compute shutdown. Revalidated in West Europe; successful execution on a newer image is not vendor-support certification. |
 | **[Confidential Container Apps hello world](azure-container-apps-sample/container-apps-acc/README.md#start-here)** | Deploy Microsoft's HTML quickstart using ARM and PowerShell, explicitly bound to a dedicated DC4 confidential workload profile in UAE North. |
 | **[Native Azure Functions on confidential Container Apps](azure-container-apps-sample/functions-on-azure-container-apps/README.md#start-here)** | Tested Node.js 24 `GET /api/hello` JSON endpoint with fresh ACR builds, immutable image deployment, managed identity, and private Blob host storage. Includes local Azurite testing, host-health checks, and portal/API access instructions. |

@@ -1,0 +1,44 @@
+{
+  "title": "Regulator-controlled data transfer with confidential containers",
+  "edition": "Final Aptos and regulator-owned C-ACI edition",
+  "createdDate": "2026-11-26",
+  "file": "data-diode-walkthrough.mp4",
+  "githubAttachment": "https://github.com/user-attachments/assets/260d5538-654e-4d31-91db-0df57f139709",
+  "sha256": "4857EF2C5BF45D3BC5D7F3FC7E0F63E618ED6CB3644DAC30215CA559C64AE87C",
+  "durationSeconds": 160.229667,
+  "maximumRequestedSeconds": 180,
+  "width": 1920,
+  "height": 1080,
+  "framesPerSecond": 24,
+  "videoCodec": "H.264",
+  "audioCodec": "AAC",
+  "narration": "Azure AI Speech, en-US-AvaMultilingualNeural",
+  "transcript": "data-diode-walkthrough.txt",
+  "font": "Microsoft Aptos regular and bold; font binaries are not included",
+  "fontSource": "https://www.microsoft.com/en-us/download/details.aspx?id=106087",
+  "iconSource": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+  "format": "Simplified animation based on the verified deployment, not live portal captures or telemetry",
+  "depicts": [
+    "Regulator ownership and management of each ephemeral C-ACI worker",
+    "Attestation before key release",
+    "Encryption at rest, in transit and in use through Azure Confidential Computing",
+    "Decrypt, examine actual content, reject disguises, re-encrypt and transfer",
+    "Whole-worker deletion after receipt verification, with signed audit evidence retained"
+  ],
+  "limitations": [
+    "Approved worker code necessarily processes plaintext inside protected memory",
+    "The regulator operator portal has no plaintext viewer; infrastructure administrators remain trusted",
+    "This is a bidirectional policy gateway, not a physical one-way diode",
+    "Production requires independent administration and protected log retention"
+  ],
+  "validation": {
+    "fullVideoAndAudioDecode": "passed",
+    "sevenChapterStructure": "passed",
+    "lessThanThreeMinutes": true,
+    "allSlideFontsAptos": true,
+    "caciNamingThroughout": true,
+    "regulatorOwnershipConnectorReviewed": true,
+    "temporarySpeechResourceAndPermissionsRemoved": true,
+    "temporaryPimRevoked": true
+  }
+}
