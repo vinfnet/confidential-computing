@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1120">
+  <meta name="description" content="Contoso Meridian: a synthetic smart-building demonstration of useful insights without exposed identities.">
+  <title>Contoso Meridian · Private by design</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2330'/%3E%3Cpath d='M10 30V13l10-5 10 5v17M16 17v3m8-3v3m-8 4v3m8-3v3' fill='none' stroke='%235ce2be' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Contoso Meridian home">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>contoso<span class="brand-divider">/</span><strong>Meridian</strong></span>
+    </a>
+    <div class="header-meta"><span class="demo-label">SYNTHETIC DATA DEMO</span><span class="header-private"><span aria-hidden="true">◇</span> Confidential computing</span></div>
+  </header>
+
+  <main id="main">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div><p class="eyebrow">SMART SPACES. PRIVATE BY DESIGN.</p><h1 id="page-title">A building with insight.<br><span>Not identities.</span></h1><p class="intro">A live view of Contoso Meridian, powered by aggregate signals.<br class="desktop-break"> Understand the space. Protect the people.</p></div>
+      <div class="privacy-seal"><span class="seal-icon" aria-hidden="true"><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3 28 8v9c0 8-6 13-12 16C10 30 4 25 4 17V8Z"/><rect x="11" y="15" width="10" height="9" rx="2"/><path d="M13 15v-3a3 3 0 0 1 6 0v3m-3 4v2"/></svg></span><div><strong>Useful signals. Zero identities.</strong><p>Only aggregate data reaches this dashboard.<br>No badge IDs. No names. No individual tracking.</p></div></div>
+    </section>
+
+    <div class="navigation-row">
+      <div class="tabs" role="tablist" aria-label="Dashboard views">
+        <button id="tab-live" class="tab active" role="tab" aria-selected="true" aria-controls="panel-live" tabindex="0"><span aria-hidden="true">▦</span> Live building</button>
+        <button id="tab-journey" class="tab" role="tab" aria-selected="false" aria-controls="panel-journey" tabindex="-1"><span aria-hidden="true">⇢</span> Data journey</button>
+        <button id="tab-admin" class="tab" role="tab" aria-selected="false" aria-controls="panel-admin" tabindex="-1"><span aria-hidden="true">◇</span> Admin &amp; attestation</button>
+      </div>
+      <div class="connection"><span id="connection-dot" class="status-dot pending"></span><span id="connection-label">Connecting to live data</span></div>
+    </div>
+    <div id="stats-banner" class="notice warning" role="status" hidden></div>
+    <p id="live-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+    <section id="panel-live" role="tabpanel" aria-labelledby="tab-live" tabindex="0">
+      <div class="section-topline"><span><span class="tiny-square" aria-hidden="true"></span> <span id="building-name">Contoso Meridian</span><span class="muted"> · Building overview</span></span><span id="last-updated" class="muted">Awaiting first snapshot</span></div>
+      <div class="metrics">
+        <article class="metric"><div class="metric-label">Building occupancy <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-18a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5v3"/></svg></span></div><div class="metric-value"><span id="building-occupancy">—</span><span class="metric-unit">people</span></div><div class="metric-bottom"><span id="building-capacity">Capacity awaiting data</span><span id="occupancy-percent" class="tag">—</span></div><div class="meter"><span id="occupancy-meter"></span></div></article>
+        <article class="metric"><div class="metric-label">Average temperature <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M12 7v11m-2 0h4m4-13h3m-3 4h2"/></svg></span></div><div class="metric-value"><span id="building-temperature">—</span><span class="metric-unit">°C</span></div><div class="metric-bottom">Building-wide sensor average</div><div class="mini-rule temperature-rule"></div></article>
+        <article class="metric"><div class="metric-label">Connected devices <span aria-hidden="true">⌁</span></div><div class="metric-value"><span id="device-count">—</span><span class="metric-unit">devices</span></div><div class="metric-bottom"><span id="ingestion-status">Waiting for ingestion status</span></div><div class="mini-rule"></div></article>
+        <article class="metric"><div class="metric-label">Events processed <span aria-hidden="true">↗</span></div><div class="metric-value"><span id="event-count">—</span><span class="metric-unit">total</span></div><div class="metric-bottom"><span id="uptime">Awaiting simulation runtime</span></div><div class="mini-rule violet-rule"></div></article>
+      </div>
+
+      <div class="building-grid">
+        <article class="card floor-card">
+          <div class="card-heading"><div><p class="eyebrow">EXPLORE THE SPACE</p><h2>Every floor, in perspective</h2></div><span class="quiet-badge">AGGREGATE VIEW</span></div>
+          <div class="floor-toolbar">
+            <div class="floor-tabs" role="tablist" aria-label="Select floor">
+              <button id="floor-tab-1" role="tab" aria-selected="true" aria-controls="floor-view" tabindex="0" data-floor="1" class="floor-tab active">Floor 01</button>
+              <button id="floor-tab-2" role="tab" aria-selected="false" aria-controls="floor-view" tabindex="-1" data-floor="2" class="floor-tab">Floor 02</button>
+              <button id="floor-tab-3" role="tab" aria-selected="false" aria-controls="floor-view" tabindex="-1" data-floor="3" class="floor-tab">Floor 03</button>
+              <button id="floor-tab-4" role="tab" aria-selected="false" aria-controls="floor-view" tabindex="-1" data-floor="4" class="floor-tab">Floor 04</button>
+            </div>
+            <span class="floor-key"><span class="key-dot"></span> Occupancy &amp; temperature</span>
+          </div>
+          <div id="floor-view" role="tabpanel" aria-labelledby="floor-tab-1" tabindex="0">
+            <div class="plan-wrap">
+              <svg id="floor-plan" viewBox="0 0 1000 560" role="img" aria-labelledby="plan-title plan-description"><title id="plan-title">Floor 1 aggregate room plan</title><desc id="plan-description">Waiting for room occupancy and temperature data.</desc><g id="plan-content"></g></svg>
+              <p id="plan-empty" class="plan-empty">Your live floor plan will appear when the API connects.</p>
+            </div>
+            <div class="plan-caption"><span><span aria-hidden="true">ⓘ</span> Dots illustrate aggregate counts, not people’s locations or paths.</span><span>SCHEMATIC · NOT TO SCALE</span></div>
+            <div class="floor-summary"><div><span>On this floor</span><strong id="floor-occupancy">— <small>people</small></strong></div><div><span>Space in use</span><strong id="floor-utilization">—</strong></div><div><span>Average temperature</span><strong id="floor-temperature">—</strong></div><div><span>Rooms reporting</span><strong id="floor-rooms">—</strong></div></div>
+            <details class="room-details"><summary>Accessible room-by-room readings</summary><div class="table-wrap"><table><caption class="sr-only">Selected floor aggregate room readings</caption><thead><tr><th scope="col">Room</th><th scope="col">Occupancy</th><th scope="col">Temperature</th><th scope="col">Motion readings</th></tr></thead><tbody id="room-readings"><tr><td colspan="4">Awaiting data</td></tr></tbody></table></div></details>
+          </div>
+        </article>
+        <aside class="right-column">
+          <article class="card departments-card"><div class="card-heading"><div><p class="eyebrow">SHARED SPACE</p><h2>Department mix</h2></div><span class="small-muted">Building-wide</span></div><div class="department-total"><strong id="department-total">—</strong><span>people in the building</span></div><div id="department-stacked" class="stacked-bar" aria-hidden="true"></div><div id="department-list" class="department-list"><p class="muted">Waiting for aggregate department data.</p></div><div class="privacy-footnote"><span aria-hidden="true">◇</span><p id="group-notice">Small department groups are suppressed. No individual identities are released.</p></div></article>
+          <article class="card trust-card"><span class="trust-symbol" aria-hidden="true">◇</span><p class="eyebrow">PRIVACY IS THE FOUNDATION</p><h2>See the whole.<br>Never the individual.</h2><p>Raw signals are processed inside confidential compute. Only aggregate snapshots are stored and shared.</p><button class="text-button" id="explore-journey">Follow the data journey <span aria-hidden="true">↗</span></button></article>
+        </aside>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card chart-card"><div class="card-heading"><div><p class="eyebrow">THE RHYTHM OF THE BUILDING</p><h2>Occupancy over time</h2></div><span class="chart-current" id="occupancy-current">—</span></div><div id="occupancy-chart" class="chart"><p class="chart-empty">Waiting for snapshot history</p></div><div class="chart-footer"><span><i class="legend-line"></i> Aggregate occupancy</span><span>Server snapshot history</span></div></article>
+        <article class="card chart-card"><div class="card-heading"><div><p class="eyebrow">ENVIRONMENTAL SIGNALS</p><h2>Temperature over time</h2></div><span class="chart-current warm" id="temperature-current">—</span></div><div id="temperature-chart" class="chart"><p class="chart-empty">Waiting for snapshot history</p></div><div class="chart-footer"><span><i class="legend-line warm-line"></i> Building average · °C</span><span>Server snapshot history</span></div></article>
+      </div>
+      <div class="bottom-grid">
+        <article class="card activity-card"><div class="card-heading"><div><p class="eyebrow">LIVE SIGNAL FEED</p><h2>Small signals. Building-wide insight.</h2></div><span class="quiet-badge">NO IDENTIFIERS</span></div><ol id="activity-list" class="activity-list"><li class="muted">Waiting for aggregate activity.</li></ol></article>
+        <article class="card pipeline-card"><div class="card-heading"><div><p class="eyebrow">FROM SIGNAL TO SNAPSHOT</p><h2>Pipeline health</h2></div></div><dl class="key-values"><div><dt>Ingestion</dt><dd id="pipeline-ingestion">Awaiting data</dd></div><div><dt>SQL connection</dt><dd id="database-connection">Awaiting data</dd></div><div><dt>Stored snapshots</dt><dd id="snapshot-count">—</dd></div><div><dt>Batch processing</dt><dd id="processing-time">—</dd></div><div><dt>Last database write</dt><dd id="last-write">—</dd></div></dl><div id="signal-counts" class="signal-counts">Badge / motion / temperature totals awaiting data.</div></article>
+      </div>
+    </section>
+
+    <section id="panel-journey" role="tabpanel" aria-labelledby="tab-journey" tabindex="0" hidden>
+      <div class="panel-intro"><p class="eyebrow">FOLLOW THE TRUST BOUNDARIES</p><h2>Intelligence moves. Identities don’t.</h2><p>Explore how synthetic building signals become useful aggregate insights. Animation illustrates the architecture, not network packets or individual movement.</p></div>
+      <div class="notice informational"><strong>Direct ingestion · IoT Central bypassed</strong><span>This demo sends signals directly to the ingestion service. IoT Central is not deployed; it is not part of this data path.</span></div>
+      <div class="journey-flow" id="journey-flow">
+        <article class="journey-step"><span class="step-number">01 / COLLECT</span><span class="journey-icon" aria-hidden="true">⌁</span><h3>Building sensors</h3><p>Synthetic badge, motion, and temperature signals. No real people or devices.</p><span class="step-tag" id="journey-devices">Awaiting device count</span></article>
+        <div class="flow-link" aria-hidden="true"><span></span><small>TLS</small></div>
+        <article class="journey-step"><span class="step-number">02 / TRANSPORT</span><span class="journey-icon" aria-hidden="true">⇄</span><h3>Private TLS</h3><p>Encrypted transport to a private ingestion boundary. Raw signals stay off the public dashboard.</p><span class="step-tag">Private data path</span></article>
+        <div class="flow-link" aria-hidden="true"><span></span><small>INGEST</small></div>
+        <article class="journey-step confidential-step"><span class="step-number">03 / PROCESS</span><span class="journey-icon" aria-hidden="true">◇</span><h3>Confidential ACI</h3><p>AMD SEV-SNP protects data in use. The application reduces raw signals to aggregate counts.</p><span class="step-tag">Attestation shown in Admin</span></article>
+        <div class="flow-link" aria-hidden="true"><span></span><small>PRIVATE SQL</small></div>
+        <article class="journey-step confidential-step"><span class="step-number">04 / STORE</span><span class="journey-icon" aria-hidden="true">▤</span><h3>SQL on a CVM</h3><p>SQL Server in a confidential VM. Only aggregate snapshots persist. No public SQL port.</p><span class="step-tag" id="journey-database">Awaiting SQL status</span></article>
+        <div class="flow-link" aria-hidden="true"><span></span><small>AGGREGATES</small></div>
+        <article class="journey-step"><span class="step-number">05 / UNDERSTAND</span><span class="journey-icon" aria-hidden="true">▦</span><h3>This dashboard</h3><p>Room counts, temperature, and department groups. No badge IDs, names, or actual trajectories.</p><span class="step-tag">Public · no sign-in</span></article>
+      </div>
+      <p class="journey-status" id="journey-status">Flow animation waits for healthy, fresh pipeline data.</p>
+      <div class="principles-grid"><article class="card principle"><span class="principle-number">01</span><h3>Aggregate at the boundary</h3><p>Identity fields are not released to the browser. Room dots visualize counts, never device coordinates or individual journeys.</p><strong id="identity-count">Identity release status awaiting data</strong></article><article class="card principle"><span class="principle-number">02</span><h3>Make small groups invisible</h3><p>Department counts below the configured group threshold are suppressed, rather than exposed as a potentially identifying group.</p><strong id="minimum-group">Group threshold awaiting data</strong></article><article class="card principle"><span class="principle-number">03</span><h3>Retain less. Learn enough.</h3><p>Raw signals are not a people-history database. Stored aggregate snapshots power the timelines and building summaries.</p><strong id="retention">Raw retention awaiting data</strong></article></div>
+      <div class="notice informational" id="privacy-notice">The live privacy notice will appear when the API connects.</div>
+    </section>
+
+    <section id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" tabindex="0" hidden>
+      <div class="panel-intro admin-intro"><div><p class="eyebrow">EVIDENCE, NOT ASSUMPTIONS</p><h2>Trust you can inspect.</h2><p>A read-only security view of the demo, not a management portal. Verification badges reflect the reported evidence, not the architecture diagram.</p></div><span class="quiet-badge">READ-ONLY · NO MANAGEMENT ACTIONS</span></div>
+      <div id="admin-banner" class="notice warning" role="status">Loading security evidence from /api/admin…</div>
+      <div class="admin-toolbar"><span id="admin-updated" class="muted">Awaiting attestation report</span><span class="muted">Refreshes every 30 seconds</span></div>
+      <div id="admin-content" class="admin-grid"><article class="card evidence-empty"><span aria-hidden="true">◇</span><h3>Awaiting security evidence</h3><p>No attestation or policy status is assumed before the API responds.</p></article></div>
+      <div class="admin-notes"><article class="card"><div class="card-heading"><h2>Trust boundaries</h2></div><ul id="trust-boundaries" class="note-list"><li>Awaiting reported boundaries.</li></ul></article><article class="card"><div class="card-heading"><h2>Limitations &amp; honest edges</h2></div><ul id="limitations" class="note-list"><li>Awaiting reported limitations.</li></ul></article></div>
+    </section>
+    <footer><span class="footer-brand"><span class="key-dot"></span> Contoso Meridian <span class="muted">/ Confidential smart buildings</span></span><span>Synthetic signals. Real privacy boundaries.</span><span id="footer-ticks">Awaiting simulation</span></footer>
+  </main>
+</body>
+</html>
